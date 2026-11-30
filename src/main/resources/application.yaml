@@ -1,3 +1,13 @@
 spring:
   application:
     name: notekeeper
+
+  datasource:
+    url: jdbc:postgresql://localhost:55432/notekeeper
+    username: postgres
+    password: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true

@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: notekeeper-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: notekeeper
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "55432:5432"
+    volumes:
+      - notekeeper_data:/var/lib/postgresql/data
+
+volumes:
+  notekeeper_data:
