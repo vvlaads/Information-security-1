@@ -88,8 +88,8 @@ Pipeline запускается при каждом `push` в `main` и созд
 
 **SpotBugs**
 
-<!-- Вставить скриншот -->
+![SpotBugs report](docs/images/spotbugs.png)
 
 **OWASP Dependency-Check**
 
-<!-- Вставить скриншот -->
+![Dependency-Check report](docs/images/dependency-check.png)
