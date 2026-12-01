@@ -3,6 +3,8 @@ package com.example.notekeeper.note;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+import org.apache.logging.log4j.internal.annotation.SuppressFBWarnings;
+
 import com.example.notekeeper.user.User;
 
 import jakarta.persistence.*;
@@ -21,6 +23,8 @@ public class Note {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false)
+    @SuppressFBWarnings(value = { "EI_EXPOSE_REP",
+            "EI_EXPOSE_REP2" }, justification = "Entity field, controlled by JPA")
     private User owner;
 
     @Column(name = "message", nullable = false)

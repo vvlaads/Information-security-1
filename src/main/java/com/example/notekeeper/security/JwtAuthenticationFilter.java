@@ -19,7 +19,7 @@ import lombok.RequiredArgsConstructor;
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
-    private final String PREFIX = "Bearer ";
+    private static final String PREFIX = "Bearer ";
 
     @Override
     protected void doFilterInternal(
@@ -49,6 +49,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             }
+        } catch (RuntimeException e) {
+            throw e;
         } catch (Exception e) {
             SecurityContextHolder.clearContext();
         }
