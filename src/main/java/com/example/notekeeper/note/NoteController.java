@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.notekeeper.note.dto.CreateNoteRequest;
 import com.example.notekeeper.note.dto.NoteResponse;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 import java.util.List;
@@ -26,7 +27,7 @@ public class NoteController {
     }
 
     @PostMapping
-    public NoteResponse addNote(@RequestBody CreateNoteRequest request) {
+    public NoteResponse addNote(@Valid @RequestBody CreateNoteRequest request) {
         return noteService.addNote(request.message());
     }
 }

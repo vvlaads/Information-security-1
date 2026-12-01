@@ -16,6 +16,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class AuthController {
     private final AuthService authService;
 
+    @PostMapping("/register")
+    public LoginResponse register(@RequestBody LoginRequest request) {
+        return authService.register(request.login(), request.password());
+    }
+
     @PostMapping("/login")
     public LoginResponse login(@RequestBody LoginRequest request) {
         return authService.login(request.login(), request.password());
