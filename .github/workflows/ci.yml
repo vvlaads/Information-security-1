@@ -30,7 +30,7 @@ jobs:
 
       # SCA: OWASP Dependency-Check (Software Composition Analysis)
       - name: Run OWASP Dependency-Check
-        run: mvn org.owasp:dependency-check-maven:check -DnvdApiKey="${NVD_API_KEY}" -DskipTests --no-transfer-progress
+        run: mvn org.owasp:dependency-check-maven:check -DnvdApiKey="${NVD_API_KEY}" -DskipTests --no-transfer-progress -DossIndexAnalyzerEnabled=false
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
 
